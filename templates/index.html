@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="PIXELFORGE AI — your creative image generation and editing studio.">
+  <title>PIXELFORGE AI — Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="PIXELFORGE home">
+      <span class="brand-symbol">✳</span><span class="brand-copy">PIXELFORGE <b>AI</b><small>CREATIVE STUDIO</small></span>
+    </a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="generate"><span class="nav-icon">✦</span><span>Image Generator</span><kbd>01</kbd></button>
+      <button class="nav-item" data-tab="edit"><span class="nav-icon">◈</span><span>AI Image Editor</span><kbd>02</kbd></button>
+      <button class="nav-item" data-tab="inpaint"><span class="nav-icon">⌁</span><span>Magic Inpainting</span><span class="nav-new">SOON</span></button>
+      <button class="nav-item" data-tab="tools"><span class="nav-icon">✧</span><span>Image Tools</span><span class="nav-new">SOON</span></button>
+    </nav>
+    <div class="nav-caption library-caption">YOUR LIBRARY</div>
+    <button class="nav-item" data-tab="gallery"><span class="nav-icon">▦</span><span>My Gallery</span></button>
+    <div class="sidebar-spacer"></div>
+    <div class="engine-card"><div class="engine-top"><span class="engine-pulse"></span><span>AI ENGINE</span><span class="engine-state">{{ "CONFIGURED" if fal_ready else "SETUP" }}</span></div><p>{{ "Cloudflare credentials detected" if fal_ready else "Add your Cloudflare credentials" }}</p><div class="engine-meter"><i></i></div></div>
+    <div class="sidebar-foot"><span class="mini-avatar">PF</span><span><b>Creator workspace</b><small>Personal studio</small></span><span class="more-dots">•••</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-symbol">✳</span><b>PIXELFORGE <i>AI</i></b></div>
+      <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-slash">/</span><b id="currentSection">Image Generator</b></div>
+      <div class="top-actions"><div class="connection-pill"><span></span> Cloud credentials configured</div><div class="top-avatar">PF</div></div>
+    </header>
+
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> IMAGINATION, MEET INTELLIGENCE</div><h1>Make something <span>incredible.</span></h1><p class="welcome-copy">Your ideas deserve more than ordinary. Create, transform and explore with AI.</p></div>
+      <div class="welcome-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">✳</div><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span></div>
+    </section>
+
+    <section class="tab-panel active" id="generate">
+      <div class="section-toolbar"><div><span class="section-index">01</span><span class="section-name">CREATE</span><span class="section-subtitle">Turn a thought into a visual.</span></div><span class="model-chip"><i></i> FLUX · TEXT TO IMAGE</span></div>
+      <div class="studio-grid">
+        <div class="glass-card prompt-card">
+          <div class="card-heading"><div><span class="micro-label">START WITH AN IDEA</span><h2>Image Generator</h2><p>Describe the image you want to bring to life.</p></div><span class="heading-icon">✦</span></div>
+          <label for="prompt">YOUR PROMPT</label>
+          <textarea id="prompt" maxlength="2048" placeholder="A futuristic glass city floating above soft clouds, warm golden-hour light, cinematic atmosphere..."></textarea>
+          <div class="prompt-meta"><button class="subtle-action" id="enhance"><span>✧</span> Enhance prompt</button><span id="promptCount">0 / 2048</span></div>
+          <div class="form-divider"></div>
+          <div class="field-row">
+            <div class="field"><label for="style">ART DIRECTION</label><div class="select-wrap"><select id="style"><option value="none">Original style</option><option value="photorealistic">Photorealistic</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="3d">3D Render</option><option value="watercolor">Watercolor</option><option value="fantasy">Fantasy concept art</option></select></div></div>
+            <div class="field"><label for="size">CANVAS RATIO</label><div class="select-wrap"><select id="size"><option value="square_hd">Square · HD</option><option value="portrait_4_3">Portrait · 4:3</option><option value="portrait_16_9">Portrait · 16:9</option><option value="landscape_4_3">Landscape · 4:3</option><option value="landscape_16_9">Landscape · 16:9</option></select></div></div>
+          </div>
+          <button class="generate-button" id="generateBtn"><span class="button-spark">✦</span><span>Generate artwork</span><span class="button-arrow">↗</span></button>
+          <div class="secure-note"><span>◈</span> Processed securely with your connected cloud AI</div>
+        </div>
+
+        <div class="glass-card canvas-card">
+          <div class="canvas-header"><div><span class="micro-label">LIVE WORKSPACE</span><h3>Preview canvas</h3></div><span class="canvas-state"><i></i> READY</span></div>
+          <div class="preview-area" id="preview">
+            <div class="empty-state"><div class="empty-orbit"><span>✳</span><i class="orbit-dot"></i></div><h3>Your canvas is waiting.</h3><p>Write a prompt and generate your first<br class="desktop-break"> piece of AI artwork.</p><div class="empty-hint"><span>✦</span> A little imagination goes a long way</div></div>
+          </div>
+          <div class="canvas-footer"><span id="previewStatus"><i class="footer-dot"></i> Waiting for your prompt</span><a id="downloadLink" class="download-button hidden" download><span>↓</span> Download image</a></div>
+        </div>
+      </div>
+      <div class="feature-strip"><div class="feature-item"><span class="feature-icon">✦</span><span><b>Creative freedom</b><small>Bring any idea to life</small></span></div><div class="feature-item"><span class="feature-icon">◈</span><span><b>Cloud powered</b><small>No heavy GPU required</small></span></div><div class="feature-item"><span class="feature-icon">▧</span><span><b>Saved locally</b><small>Your work, your library</small></span></div></div>
+    </section>
+
+    <section class="tab-panel" id="edit">
+      <div class="section-toolbar"><div><span class="section-index">02</span><span class="section-name">TRANSFORM</span><span class="section-subtitle">Give an existing image a new direction.</span></div><span class="model-chip"><i></i> FLUX · IMAGE TO IMAGE</span></div>
+      <div class="studio-grid edit-grid">
+        <div class="glass-card prompt-card"><div class="card-heading"><div><span class="micro-label">REIMAGINE YOUR IMAGE</span><h2>AI Image Editor</h2><p>Upload a photo and tell AI what to change.</p></div><span class="heading-icon">◈</span></div>
+          <label for="editFile">UPLOAD YOUR IMAGE</label><input class="file-input" type="file" id="editFile" accept="image/png,image/jpeg,image/webp">
+          <label for="editPrompt">EDIT INSTRUCTION</label><textarea id="editPrompt" class="edit-textarea" placeholder="Change the background to a dreamy sunset beach, keep the subject unchanged..."></textarea>
+          <button class="generate-button" id="editBtn"><span class="button-spark">✦</span><span>Transform image</span><span class="button-arrow">↗</span></button><div class="secure-note"><span>◈</span> Best results come from clear, specific instructions</div>
+        </div>
+        <div class="glass-card canvas-card"><div class="canvas-header"><div><span class="micro-label">YOUR RESULT</span><h3>Edited preview</h3></div><span class="canvas-state"><i></i> READY</span></div><div class="preview-area" id="editPreview"><div class="empty-state"><div class="empty-orbit"><span>◈</span><i class="orbit-dot"></i></div><h3>Ready for a new look.</h3><p>Your transformed image will appear here.</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="inpaint">
+      <div class="section-toolbar"><div><span class="section-index">03</span><span class="section-name">ADVANCED EDITING</span><span class="section-subtitle">Edit only the area you choose.</span></div><span class="coming-chip">IN DEVELOPMENT</span></div>
+      <div class="glass-card roadmap-card"><div class="roadmap-visual"><div class="roadmap-orb">⌁</div><span class="roadmap-glow"></span></div><div class="roadmap-copy"><span class="micro-label">COMING TO PIXELFORGE</span><h2>Magic Inpainting</h2><p>Paint over any part of an image, describe what should appear, and let AI blend the edit into your scene.</p><div class="roadmap-steps"><span><b>01</b> Upload image</span><span><b>02</b> Brush a mask</span><span><b>03</b> Describe & generate</span></div><div class="development-note"><span>✧</span> Interface preview only — the inpainting API is not connected yet.</div></div></div>
+    </section>
+
+    <section class="tab-panel" id="tools">
+      <div class="section-toolbar"><div><span class="section-index">04</span><span class="section-name">IMAGE UTILITIES</span><span class="section-subtitle">Polish every pixel.</span></div><span class="coming-chip">IN DEVELOPMENT</span></div>
+      <div class="tools-grid">
+        <article class="glass-card tool-feature"><div class="tool-card-top"><span class="tool-symbol purple-symbol">◌</span><span class="coming-chip">COMING SOON</span></div><h2>Background Remover</h2><p>Cut out the subject and export a clean transparent PNG in moments.</p><div class="tool-preview bg-preview"><div class="checkerboard"></div><div class="cutout-shape">✿</div><span>TRANSPARENT PNG</span></div><div class="tool-bottom"><span>AI segmentation</span><span>↗</span></div></article>
+        <article class="glass-card tool-feature"><div class="tool-card-top"><span class="tool-symbol blue-symbol">⤢</span><span class="coming-chip">COMING SOON</span></div><h2>AI Image Upscaler</h2><p>Enhance detail and increase image resolution for sharper results.</p><div class="tool-preview upscale-preview"><div class="pixel-block block-one"></div><div class="pixel-block block-two"></div><div class="upscale-arrow">→</div><div class="sharp-block">✧</div><span>2× / 4× ENHANCEMENT</span></div><div class="tool-bottom"><span>High-resolution output</span><span>↗</span></div></article>
+      </div>
+      <div class="development-note global-note"><span>✧</span> These are upcoming tools. Their backend APIs will be connected in the next development step.</div>
+    </section>
+
+    <section class="tab-panel" id="gallery">
+      <div class="section-toolbar"><div><span class="section-index">05</span><span class="section-name">YOUR COLLECTION</span><span class="section-subtitle">Every creation, gathered in one place.</span></div><button class="refresh-button" id="refreshGallery">↻ Refresh gallery</button></div>
+      <div class="gallery-grid" id="galleryGrid"><div class="gallery-loading">Loading your creations...</div></div>
+    </section>
+
+    <footer class="app-footer"><span>✳ PIXELFORGE AI</span><span>Made for curious minds <b>✦</b></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
